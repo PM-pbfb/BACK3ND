@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gridlines API Frontend</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Gridlines Data Fetcher</h1>
+        
+        <div class="tab-container">
+            <button class="tablink active" onclick="openTab(event, 'gstin')">GSTIN Details</button>
+            <button class="tablink" onclick="openTab(event, 'company')">Company Details</button>
+            <button class="tablink" onclick="openTab(event, 'mobile')">GSTIN by Mobile</button>
+            <button class="tablink" onclick="openTab(event, 'name')">GSTIN by Name</button>
+        </div>
+
+        <div id="gstin" class="tabcontent" style="display:block;">
+            <h2>Fetch by GSTIN</h2>
+            <div class="input-group">
+                <input type="text" id="gstinInput" placeholder="Enter GSTIN...">
+                <button id="fetchGstinButton">Fetch Details</button>
+            </div>
+        </div>
+
+        <div id="company" class="tabcontent">
+            <h2>Fetch by Company ID (CIN/LLPIN/FCRN)</h2>
+            <div class="input-group">
+                <input type="text" id="companyInput" placeholder="Enter Company ID...">
+                <button id="fetchCompanyButton">Fetch Details</button>
+            </div>
+        </div>
+
+        <div id="mobile" class="tabcontent">
+            <h2>Fetch GSTINs by Mobile Number</h2>
+            <div class="input-group">
+                <input type="text" id="mobileInput" placeholder="Enter Mobile Number...">
+                <button id="fetchMobileButton">Fetch Details</button>
+            </div>
+        </div>
+
+        <div id="name" class="tabcontent">
+            <h2>Fetch GSTINs by Company Name</h2>
+            <div class="input-group">
+                <input type="text" id="nameInput" placeholder="Enter Company Name...">
+                <button id="fetchNameButton">Fetch Details</button>
+            </div>
+        </div>
+
+        <div id="results" class="hidden"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
